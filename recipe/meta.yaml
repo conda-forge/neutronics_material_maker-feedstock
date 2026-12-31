@@ -1,5 +1,5 @@
 {% set name = "neutronics_material_maker" %}
-{% set version = "1.2.4" %}
+{% set version = "1.2.5" %}
 
 package:
   name: {{ name|lower }}
@@ -7,7 +7,7 @@ package:
 
 source:
   url: https://files.pythonhosted.org/packages/source/{{ name[0] }}/{{ name }}/{{ name }}-{{ version }}.tar.gz
-  sha256: 9744542cefe9ace53179425a1642b2b7315be33b59fbae1a114bf8dd581dd493
+  sha256: e1691a1a669e06773f35fadbdbc95915166d53fa5af19564600d2c18eea97bc1
 
 build:
   number: 0
