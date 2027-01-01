@@ -18,22 +18,24 @@ requirements:
   host:
     - python {{ python_min }}
     - pip
-    - setuptools
+    - setuptools >=65.4.0
+    - setuptools-scm >=7.0.5
   run:
     - python >={{ python_min }}
     - openmc
-    - coolprop
-    - asteval
+    - asteval >=0.9.20
 
 test:
   imports:
     - neutronics_material_maker
   requires:
+    - coolprop
     - pytest
     - python {{ python_min }}
   source_files:
     - tests/
   commands:
+    - python -c "from importlib.metadata import version; assert version('{{ name }}') == '{{ version }}'"
     - pytest -v tests
 
 about:
