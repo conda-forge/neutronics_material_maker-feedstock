@@ -1,5 +1,5 @@
 {% set name = "neutronics_material_maker" %}
-{% set version = "1.2.5" %}
+{% set version = "2.0.0" %}
 
 package:
   name: {{ name|lower }}
@@ -7,7 +7,7 @@ package:
 
 source:
   url: https://files.pythonhosted.org/packages/source/{{ name[0] }}/{{ name }}/{{ name }}-{{ version }}.tar.gz
-  sha256: e1691a1a669e06773f35fadbdbc95915166d53fa5af19564600d2c18eea97bc1
+  sha256: 5cf92dc987582e3221ea527f95c687653ea13eeae0ddcd6a9964e60cdf49b244
 
 build:
   number: 0
@@ -18,22 +18,24 @@ requirements:
   host:
     - python {{ python_min }}
     - pip
-    - setuptools
+    - setuptools >=65.4.0
+    - setuptools-scm >=7.0.5
   run:
     - python >={{ python_min }}
     - openmc
-    - coolprop
-    - asteval
+    - asteval >=0.9.20
 
 test:
   imports:
     - neutronics_material_maker
   requires:
+    - coolprop
     - pytest
     - python {{ python_min }}
   source_files:
     - tests/
   commands:
+    - python -c "from importlib.metadata import version; assert version('{{ name }}') == '{{ version }}'"
     - pytest -v tests
 
 about:
